@@ -1,0 +1,64 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>乖離リバウンド 監視ボード</title>
+<style>
+:root{--bg:#fff4ee;--card:#fff;--ink:#4a2f2a;--mute:#8a6a62;--line:#f1d6cc;--pink:#e2456f;--pinkpale:#ffe1ea;--mint:#12866b;--mintpale:#dcf5ee;--butter:#ffd166;--up:#c2334f;--down:#2a6fb0;--grid:#f4e3dc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#241817;--card:#2f201e;--ink:#ffeae3;--mute:#cfa99f;--line:#4a3330;--pink:#ff7aa0;--pinkpale:#4a2630;--mint:#4fd6b2;--mintpale:#1d3a33;--up:#ff7a95;--down:#7ab8e0;--grid:#3a2a27;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header h1{font-size:1.45rem;margin:0;line-height:1.25} header .sub{font-size:.8rem;color:var(--mute)} header a{color:var(--mute);font-size:.85rem;text-decoration:none}
+.note{background:var(--butter);color:#4a2f2a;border-radius:14px;padding:8px 12px;font-size:.85rem;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 4px;text-align:center}
+.tile b{display:block;font-size:1.5rem;line-height:1.1} .tile span{font-size:.72rem;color:var(--mute)}
+.tile.hot{border-color:var(--pink)} .tile.hot b{color:var(--pink)}
+h2{font-size:1.1rem;margin:10px 0 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px}
+.navline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap} .navline b{font-size:1.7rem}
+.spark{width:100%;height:60px;display:block;margin-top:6px}
+.ords{display:grid;gap:10px}
+.ord{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:4px}
+.ord.buy{border-color:var(--pink)} .ord.sell{border-color:var(--mint)} .ord.skip{opacity:.6;border-style:dashed;border-color:var(--line)}
+.pill{justify-self:start;display:inline-block;border-radius:999px;padding:1px 12px;font-size:.8rem;font-weight:700;color:#fff}
+.pill.pink{background:var(--pink)} .pill.mint{background:var(--mint)} .pill.gray{background:var(--mute)} .pill.small{font-size:.72rem;margin-top:6px}
+.nm b{font-size:1.05rem} .nm small{color:var(--mute);margin-left:8px;font-size:.8rem}
+.why{font-size:.85rem;color:var(--mute)}
+.kv{display:flex;justify-content:space-between;border-top:1.5px dashed var(--line);padding-top:4px;font-size:.92rem} .kv span{color:var(--mute)}
+.calm{background:var(--mintpale);border-radius:18px;padding:16px;text-align:center}
+.hold{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.pnl{font-size:1.35rem;font-weight:800} .up{color:var(--up)} .down{color:var(--down)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:.9rem} .row3 span{display:block;font-size:.72rem;color:var(--mute)}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--pink);margin-right:3px} .dots i.on{background:var(--pink)}
+.meter{position:relative;height:12px;background:linear-gradient(90deg,var(--pinkpale),var(--mintpale));border-radius:999px;margin-top:4px}
+.meter i{position:absolute;top:-3px;width:2px;height:18px;background:var(--mint)} .meter i.z{background:var(--ink)}
+.meter b{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--pink);border:3px solid var(--card);transform:translate(-50%,-50%)}
+.mlab{position:relative;height:16px;font-size:.68rem;color:var(--mute)} .mlab span{position:absolute;transform:translateX(-50%);white-space:nowrap} .mlab span:first-child{transform:none}
+.mcap{font-size:.72rem;color:var(--mute)} .days{font-size:.78rem;color:var(--mute)} .dbar{height:6px;background:var(--grid);border-radius:999px;overflow:hidden;margin-top:2px} .dbar i{display:block;height:100%;background:var(--butter)}
+ul.near{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.near li{display:grid;grid-template-columns:minmax(0,1fr) 70px 3.6em;gap:8px;align-items:center;font-size:.9rem}
+.nbar{height:8px;background:var(--grid);border-radius:999px;overflow:hidden} .nbar i{display:block;height:100%;background:var(--pink)} .nd{text-align:right}
+table.tr{width:100%;border-collapse:collapse;font-size:.88rem} table.tr td{padding:6px 4px;border-bottom:1.5px dashed var(--line)} .r{text-align:right}
+details{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px} summary{font-weight:700;cursor:pointer}
+details ol,details ul{margin:8px 0 0;padding-left:1.3em;font-size:.9rem}
+.mute{color:var(--mute)} .small{font-size:.8rem} footer{font-size:.75rem;color:var(--mute)}
+</style></head><body><div class="wrap">
+<header><a href="index.html">← 市場ダッシュボード</a><h1>🐰 乖離リバウンド 監視ボード</h1>
+<div class="sub">2026-12-15 の終値で判定 → 次の営業日の寄り付きで注文 ・ 2026-12-16 14:31 更新（平日18時に自動）</div></header>
+<div class="note">架空の1,000万円で記録中（紙の上の記録）。お金は動いていません。</div>
+<div class="tiles"><div class="tile"><b>0</b><span>明日の売り</span></div><div class="tile hot"><b>1</b><span>明日の買い</span></div>
+<div class="tile"><b>0</b><span>保有中</span></div><div class="tile"><b>0<small style="font-size:.8rem">/40</small></b><span>使用単位</span></div></div>
+<h2>明日の注文</h2><div class="ords"><div class="ord buy"><span class="pill pink">買い・1単位</span><div class="nm"><b>FOOD &amp; LIFE COMPANIES</b><small>3563</small></div>
+<div class="why">新規 1〜1段目</div><div class="kv"><span>乖離</span><b>-16.3%</b></div><div class="kv"><span>量</span><b>約25万円・約51株</b></div></div></div>
+<h2>保有中</h2><div class="ords"><p class="mute">いまは何も持っていません。</p></div>
+<h2>資産（架空）</h2><div class="card"><div class="navline"><b>1,000万円</b><span class="up">+0.0%</span><span class="mute small">開始 1,000万円・2026-12-15〜</span></div><p class="mute small">記録がたまると、ここに資産の推移のグラフが出ます。</p></div>
+<h2>もうすぐ候補（乖離 −11〜−15%）</h2><div class="card"><ul class="near"><li><span class="nm"><b>JX金属</b><small>5016</small></span><span class="nbar"><i style="width:98%"></i></span><b class="nd">-14.9%</b></li><li><span class="nm"><b>楽天銀行</b><small>5838</small></span><span class="nbar"><i style="width:45%"></i></span><b class="nd">-12.8%</b></li><li><span class="nm"><b>マネーフォワード</b><small>3994</small></span><span class="nbar"><i style="width:37%"></i></span><b class="nd">-12.5%</b></li><li><span class="nm"><b>滋賀銀行</b><small>8366</small></span><span class="nbar"><i style="width:24%"></i></span><b class="nd">-11.9%</b></li><li><span class="nm"><b>三井金属</b><small>5706</small></span><span class="nbar"><i style="width:6%"></i></span><b class="nd">-11.2%</b></li><li><span class="nm"><b>出光興産</b><small>5019</small></span><span class="nbar"><i style="width:4%"></i></span><b class="nd">-11.2%</b></li></ul><p class="mute small" style="margin:8px 0 0">−15%を下回ったら、新しい買いの候補になります。</p></div>
+<h2>最近の約定</h2><div class="card"><p class="mute small">まだ約定はありません（最初の約定は、翌営業日の朝の寄り付き）。</p></div>
+<details><summary>ルールの早見表</summary>
+<ul><li><b>対象</b>：TOPIX500。終値で判定し、翌朝の寄成で注文</li>
+<li><b>買い</b>：乖離 −15/−20/−25/−30% で 1/2/3/4単位（1単位＝資金の2.5%）</li>
+<li><b>売り</b>：①乖離−50%以下 全部 ②20日目 全部 ③25日線超え 全部 ④−5%超え 半分 ⑤半分の後に建値割れ 残り ⑥半分から5日 残り</li>
+<li><b>重なったら</b>：買い足し → 乖離が深い順。浅い損切りはしない</li>
+<li>決算やニュースでは何もしない。TOB・合併・上場廃止の発表は対象外</li></ul></details>
+<footer>乖離＝終値が25日線（最近25日の終値の平均）からどれだけ離れているか。データは yfinance（遅れ・誤りの可能性あり）。過去の検証にもとづく紙の上の記録で、情報の整理です。投資助言ではありません。</footer>
+</div></body></html>
