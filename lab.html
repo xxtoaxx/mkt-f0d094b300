@@ -1,0 +1,141 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>検証ラボ — 売買手法の検証記録</title>
+<style>
+:root{--bg:#0b0f19;--bg2:#0f1420;--card:#131a29;--line:#232c40;--ink:#eef2fa;--mute:#93a0b8;--dim:#5f6b82;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--good:#2fd49a;--warn:#f2b441;--bad:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2a4a 0%,transparent 60%),radial-gradient(900px 500px at -10% 10%,#14302b 0%,transparent 55%),var(--bg);color:var(--ink);
+font:15px/1.65 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.eyebrow{font:600 .72rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:var(--s3);text-transform:uppercase}
+h1{font-size:2rem;line-height:1.15;margin:.35em 0 .2em;letter-spacing:-.01em}
+h1 span{background:linear-gradient(90deg,#7cc4ff,#2fd49a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{background:linear-gradient(180deg,#151d2e,#111827);border:1px solid var(--line);border-radius:16px;padding:12px 10px}
+.tile b{display:block;font:700 1.7rem/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.tile span{font-size:.72rem;color:var(--mute)}
+.tile.g b{color:var(--good)} .tile.r b{color:var(--bad)}
+h2{font-size:1.15rem;margin:8px 0 0;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:linear-gradient(180deg,var(--s1),var(--s3))}
+.sec-sub{color:var(--mute);font-size:.85rem;margin:-14px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.ad{position:relative;overflow:hidden}
+.ad::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--good),transparent)}
+.ad.insurance::after{background:linear-gradient(90deg,var(--warn),transparent)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 10px}
+.b-adopt{background:rgba(47,212,154,.14);color:var(--good)} .b-ins{background:rgba(242,180,65,.14);color:var(--warn)}
+.ad h3{margin:8px 0 4px;font-size:1.2rem}
+.rule{margin:0 0 12px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
+.kl,.kc{font-size:.7rem;color:var(--mute)} .kpi b{font:700 1.25rem/1.25 ui-monospace,SFMono-Regular,Menlo,monospace}
+.why{margin:12px 0 4px;font-size:.9rem} .cav{margin:0;font-size:.82rem;color:var(--mute)}
+.chart-card .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg text{fill:var(--mute);font:11px ui-monospace,SFMono-Regular,Menlo,monospace}
+.tip{position:absolute;pointer-events:none;background:#0b0f19ee;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.78rem;white-space:nowrap;opacity:0;transition:opacity .12s}
+.tip b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+details{margin-top:10px;font-size:.8rem;color:var(--mute)} summary{cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums} td,th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right} td:first-child,th:first-child{text-align:left}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{background:var(--bg2);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fails{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fails li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--bad);border-radius:12px;padding:10px 12px}
+.chip{flex:none;font-size:.68rem;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-top:2px}
+.ft{display:flex;flex-direction:column} .ft b{font-size:.92rem} .fk{font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--bad)} .fw{font-size:.8rem;color:var(--mute)}
+.lessons{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:l}
+.lessons li{counter-increment:l;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.lessons li::before{content:counter(l,decimal-leading-zero);grid-row:span 2;font:700 1.3rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--s1)}
+.lessons span{font-size:.85rem;color:var(--mute)}
+.method{font-size:.82rem;color:var(--mute)} .method b{color:var(--ink)}
+footer{font-size:.75rem;color:var(--dim);text-align:center}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)} .kpis{grid-template-columns:1fr} h1{font-size:1.6rem}}
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">Strategy Lab · 検証記録</div>
+<h1>勝てる手法は<span>どれだけ残ったか</span></h1>
+<p class="lead">実データ・現実的なコスト・未使用データでの1回限りの最終検証。全部記録する。</p>
+</header>
+<section class="tiles">
+<div class="tile"><b>169</b><span>試行した手法</span></div>
+<div class="tile g"><b>3</b><span>採用（うち保険2）</span></div>
+<div class="tile r"><b>20</b><span>不合格の系統</span></div>
+<div class="tile"><b>3.4</b><span>合格に必要な t 値</span></div>
+</section>
+
+<h2>採用</h2>
+<article class="card ad adopt">
+<div class="badge b-adopt">採用</div>
+<h3>TOPIX オーバーナイト保有</h3>
+<p class="rule">毎日 引成で買い → 翌朝 寄成で売る。1306 と 1348 を日替わりで使う（差金決済の回避）。</p>
+<div class="kpis"><div class="kpi"><span class="kl">年率</span><b>26.1%</b><span class="kc">ただ持つ 24.6%</span></div><div class="kpi"><span class="kl">シャープ</span><b>1.37</b><span class="kc">ただ持つ 1.18</span></div><div class="kpi"><span class="kl">米国 QQQ t値</span><b>4.1</b><span class="kc">2026年でも再現</span></div></div>
+<p class="why">株の上昇はほぼ全部が夜間に起きる（米国30年・日本2年で確認）。日中はほぼゼロかマイナス。</p>
+<p class="cav">⚠ NISA でただ持つ方が税引き後は上。課税口座向け。日本は2年分のみ・上昇相場のみ。</p>
+</article><article class="card ad insurance">
+<div class="badge b-ins">保険として採用</div>
+<h3>指数 + 12か月ルール</h3>
+<p class="rule">月末に過去12か月リターンが短期金利を下回ったら翌月は現金。</p>
+<div class="kpis"><div class="kpi"><span class="kl">最大下落 米国100年</span><b>−45%</b><span class="kc">ただ持つ −84%</span></div><div class="kpi"><span class="kl">年率</span><b>9.7%</b><span class="kc">ただ持つ 10.1%</span></div><div class="kpi"><span class="kl">日本 1990-</span><b>6.3%</b><span class="kc">ただ持つ 3.3%</span></div></div>
+<p class="why">大きな下落相場の大半を避けられる。リターンを増やす手法ではなく保険。</p>
+<p class="cav">⚠ 上昇相場が長いと保険料の分だけ負ける（2010-2025は年−4.5%）。VT・金・小型株には逆効果。</p>
+</article><article class="card ad insurance">
+<div class="badge b-ins">保険として採用</div>
+<h3>BTC 地合い × ボラ調整</h3>
+<p class="rule">BTC の地合いとボラティリティで暗号資産の保有量を増減。</p>
+<div class="kpis"><div class="kpi"><span class="kl">BTC 2026</span><b>+4.3%</b><span class="kc">ただ持つ −47.5%</span></div><div class="kpi"><span class="kl">最大下落</span><b>−12%</b><span class="kc">ただ持つ −55%</span></div><div class="kpi"><span class="kl">p値</span><b>0.15</b><span class="kc">統計的には未確定</span></div></div>
+<p class="why">2026年の暴落でも損失を大幅に圧縮（未使用データで1回だけ検証）。</p>
+<p class="cav">⚠ 1年だけの結果。総合課税で最大55%（分離課税は2028年以降の見込み）。</p>
+</article>
+
+<h2>なぜ夜なのか</h2>
+<p class="sec-sub">TOPIX ETF 1306 を「夜だけ」「日中だけ」「ずっと」持った場合（開始=100、J-Quants 公式データ）</p>
+<div class="card chart-card" style="position:relative">
+<div class="legend"><span><i style="background:var(--s1)"></i>夜だけ（引け→翌寄り）</span><span><i style="background:var(--s3)"></i>ずっと持つ</span><span><i style="background:var(--s2)"></i>日中だけ（寄り→引け）</span></div>
+<svg id="ch" width="100%" role="img" aria-label="TOPIX 夜間・日中・保有の累積リターン"></svg>
+<div class="tip" id="tip"></div>
+<details><summary>数値の表を見る</summary><table><tr><th>週</th><th>夜だけ</th><th>日中だけ</th><th>ずっと</th></tr><tr><td>2024-09-27</td><td>102.0</td><td>101.8</td><td>103.8</td></tr><tr><td>2024-10-25</td><td>101.9</td><td>97.7</td><td>99.6</td></tr><tr><td>2024-11-22</td><td>105.5</td><td>97.1</td><td>102.5</td></tr><tr><td>2024-12-20</td><td>108.0</td><td>95.1</td><td>102.7</td></tr><tr><td>2025-01-17</td><td>110.2</td><td>92.5</td><td>101.9</td></tr><tr><td>2025-02-14</td><td>114.0</td><td>92.2</td><td>105.0</td></tr><tr><td>2025-03-14</td><td>107.4</td><td>96.4</td><td>103.6</td></tr><tr><td>2025-04-11</td><td>97.9</td><td>97.0</td><td>94.9</td></tr><tr><td>2025-05-09</td><td>108.3</td><td>97.2</td><td>105.3</td></tr><tr><td>2025-06-06</td><td>111.0</td><td>96.2</td><td>106.7</td></tr><tr><td>2025-07-04</td><td>115.5</td><td>94.5</td><td>109.1</td></tr><tr><td>2025-08-01</td><td>116.5</td><td>95.4</td><td>111.1</td></tr><tr><td>2025-08-29</td><td>116.6</td><td>99.4</td><td>115.9</td></tr><tr><td>2025-09-26</td><td>120.0</td><td>99.9</td><td>119.9</td></tr><tr><td>2025-10-24</td><td>126.1</td><td>98.5</td><td>124.2</td></tr><tr><td>2025-11-21</td><td>128.9</td><td>97.3</td><td>125.4</td></tr><tr><td>2025-12-19</td><td>132.7</td><td>97.1</td><td>128.9</td></tr><tr><td>2026-01-16</td><td>140.6</td><td>99.3</td><td>139.6</td></tr><tr><td>2026-02-13</td><td>144.3</td><td>100.8</td><td>145.5</td></tr><tr><td>2026-03-13</td><td>134.9</td><td>102.4</td><td>138.2</td></tr><tr><td>2026-04-10</td><td>143.9</td><td>99.9</td><td>143.8</td></tr><tr><td>2026-05-08</td><td>150.6</td><td>97.7</td><td>147.2</td></tr><tr><td>2026-06-05</td><td>159.8</td><td>95.0</td><td>151.8</td></tr><tr><td>2026-07-03</td><td>169.9</td><td>92.2</td><td>156.6</td></tr><tr><td>2026-07-31</td><td>166.8</td><td>90.7</td><td>151.3</td></tr><tr><td>2026-08-28</td><td>168.9</td><td>92.7</td><td>156.7</td></tr><tr><td>2026-09-18</td><td>162.0</td><td>95.4</td><td>154.6</td></tr></table></details>
+</div>
+
+<h2>不合格</h2>
+<div class="filters" id="flt"><button class="on" data-f="all">すべて</button><button data-f="FX">FX</button><button data-f="日本株">日本株</button><button data-f="ETF">ETF</button><button data-f="個別株">個別株</button><button data-f="季節性">季節性</button><button data-f="暗号資産">暗号資産</button><button data-f="指数">指数</button></div>
+<ul class="fails" id="fails"><li data-cat="FX"><span class="chip">FX</span><div class="ft"><b>五十日 仲値後の売り（9:55→15:00）</b><span class="fk">開発 t=4.09 → 2026年 −7.5銭</span><span class="fw">出口を6通り試した中の最良＝合わせ込み。未使用データで逆転</span></div></li><li data-cat="FX"><span class="chip">FX</span><div class="ft"><b>五十日 仲値前の買い（8:30/9:30/9:54→9:55）</b><span class="fk">2020-25 t≤1.3</span><span class="fw">2013年以降に効果消失。直前エントリーはスプレッド負け</span></div></li><li data-cat="日本株"><span class="chip">日本株</span><div class="ft"><b>夜間モメンタム 上位20銘柄</b><span class="fk">36bp → 6.8bp</span><span class="fw">好成績の正体はストップ高張り付き（引成で買えない）</span></div></li><li data-cat="日本株"><span class="chip">日本株</span><div class="ft"><b>日中に下げた銘柄の翌晩 / 曜日</b><span class="fk">t=1.6</span><span class="fw">有意差なし</span></div></li><li data-cat="ETF"><span class="chip">ETF</span><div class="ft"><b>パニック逆張り（SPY −2.5σ翌日買い）</b><span class="fk">2009年以降 +1bp</span><span class="fw">2008年までの効果が消えた</span></div></li><li data-cat="ETF"><span class="chip">ETF</span><div class="ft"><b>Connors RSI2 逆張り</b><span class="fk">2026年 −0.8bp</span><span class="fw">開発 t=3.6 → 未使用データで消失</span></div></li><li data-cat="ETF"><span class="chip">ETF</span><div class="ft"><b>タートル（55日ブレイク）</b><span class="fk">シャープ 0.05</span><span class="fw">多資産でもトレンドが続かない</span></div></li><li data-cat="ETF"><span class="chip">ETF</span><div class="ft"><b>多資産トレンド（CTA型）</b><span class="fk">2009年以降 SR 0.35</span><span class="fw">危機には強い（2022年 +20%）が収益源にならない</span></div></li><li data-cat="ETF"><span class="chip">ETF</span><div class="ft"><b>デュアルモメンタム / 均等5資産</b><span class="fk">SR 0.45</span><span class="fw">ただ持つ以下</span></div></li><li data-cat="ETF"><span class="chip">ETF</span><div class="ft"><b>新高値ブレイク（O&#x27;Neil型）</b><span class="fk">−41bp t=−2.8</span><span class="fw">逆効果</span></div></li><li data-cat="個別株"><span class="chip">個別株</span><div class="ft"><b>BNF型 25日線乖離の逆張り</b><span class="fk">2009年以降 t=1.25</span><span class="fw">2008年まで有効、以降は効果が1/3以下</span></div></li><li data-cat="個別株"><span class="chip">個別株</span><div class="ft"><b>Stocks in Play（寄り5分の出来高急増）</b><span class="fk">t≤0.9</span><span class="fw">大型株111銘柄では再現せず</span></div></li><li data-cat="個別株"><span class="chip">個別株</span><div class="ft"><b>前足ドテン（5分足）+ フィルター各種</b><span class="fk">現実的な約定で全滅</span><span class="fw">前足高値ちょうどで約定する前提が幻の利益を生んでいた</span></div></li><li data-cat="個別株"><span class="chip">個別株</span><div class="ft"><b>ギャップ・材料株の寄り追随 / 30分足の方向</b><span class="fk">続伸率 41〜51%</span><span class="fw">事前情報はボラは当てるが方向は当てない</span></div></li><li data-cat="日本株"><span class="chip">日本株</span><div class="ft"><b>米国の業種 → 翌日の日本の業種</b><span class="fk">18年すべてマイナス</span><span class="fw">方向は当たる（t=3.45）がコスト負け</span></div></li><li data-cat="季節性"><span class="chip">季節性</span><div class="ft"><b>月末月初・ハロウィン・祝日前</b><span class="fk">1993年以降 t≤1.6</span><span class="fw">論文公表後に消えた</span></div></li><li data-cat="暗号資産"><span class="chip">暗号資産</span><div class="ft"><b>BTC 早朝スロット（指値）</b><span class="fk">+2bp t=0.76</span><span class="fw">約定しなかった日が一番上がる（逆選択）</span></div></li><li data-cat="暗号資産"><span class="chip">暗号資産</span><div class="ft"><b>EMA20 × 15分足ほか短期ルール</b><span class="fk">コスト負け</span><span class="fw">手数料・スプレッドに勝てない</span></div></li><li data-cat="指数"><span class="chip">指数</span><div class="ft"><b>強い銘柄に乗る（モメンタム上位）</b><span class="fk">MTUM SR 0.71 vs SPY 0.76</span><span class="fw">実 ETF では市場並み</span></div></li><li data-cat="指数"><span class="chip">指数</span><div class="ft"><b>ボラ管理 / リスクパリティ</b><span class="fk">2009年以降 SR 0.76/0.66</span><span class="fw">ただ持つ（0.79）と同程度</span></div></li></ul>
+
+<h2>わかったこと</h2>
+<ol class="lessons"><li><b>日中は儲からない時間</b><span>米国・日本とも指数の日中リターンはほぼゼロかマイナス。上昇は夜に起きる。</span></li><li><b>約定できない価格で計算しない</b><span>前足高値ちょうど・ストップ高の引けで買う前提は、架空の利益を生む。</span></li><li><b>有名になった効果は消える</b><span>季節性・逆張り・仲値はいずれも2010年前後から弱まった。</span></li><li><b>試すほどハードルが上がる</b><span>約170通り試したので、偶然と区別するには t≥3.4 が必要。</span></li><li><b>未使用データは1回だけ</b><span>2026年データでの最終検証は1回限り。過去で t=4 でも落ちることがある。</span></li></ol>
+
+<h2>検証ルール</h2>
+<div class="card method">
+<p><b>開発期間</b> 〜2025年12月。<b>最終検証</b> 2026年データで1回だけ（結果を見てからのやり直し禁止）。</p>
+<p><b>コスト</b> 手数料・スプレッドを実勢で控除。指値・ストップ高など<b>約定できない価格は使わない</b>。</p>
+<p><b>多重検定</b> 試すほど偶然の当たりが増えるので、試行数に応じて合格ラインを引き上げ（Bonferroni）。</p>
+<p><b>データ</b> J-Quants（JPX公式）、Tiingo、Kenneth French Data Library、histdata.com、bitbank。</p>
+</div>
+<footer>更新 2026-12-20 · 生成: pt-tracker/crypto-bot/lab/site · 投資判断は自己責任で</footer>
+</div>
+<script>
+const D=[["2024-09-27", 102.0, 101.8, 103.8], ["2024-10-04", 100.4, 101.9, 102.4], ["2024-10-11", 102.9, 100.0, 102.9], ["2024-10-18", 103.6, 98.6, 102.2], ["2024-10-25", 101.9, 97.7, 99.6], ["2024-11-01", 100.1, 100.5, 100.6], ["2024-11-08", 104.0, 100.0, 104.0], ["2024-11-15", 105.9, 97.4, 103.1], ["2024-11-22", 105.5, 97.1, 102.5], ["2024-11-29", 105.0, 96.9, 101.7], ["2024-12-06", 107.4, 96.5, 103.7], ["2024-12-13", 109.3, 95.6, 104.5], ["2024-12-20", 108.0, 95.1, 102.7], ["2024-12-27", 109.8, 97.2, 106.7], ["2025-01-03", 109.9, 96.4, 105.9], ["2025-01-10", 109.3, 94.5, 103.3], ["2025-01-17", 110.2, 92.5, 101.9], ["2025-01-24", 113.3, 92.4, 104.7], ["2025-01-31", 113.8, 93.3, 106.1], ["2025-02-07", 113.1, 92.2, 104.2], ["2025-02-14", 114.0, 92.2, 105.0], ["2025-02-21", 112.7, 92.4, 104.2], ["2025-02-28", 109.8, 93.0, 102.1], ["2025-03-07", 109.2, 94.5, 103.2], ["2025-03-14", 107.4, 96.4, 103.6], ["2025-03-21", 109.3, 97.7, 106.8], ["2025-03-28", 109.7, 96.8, 106.2], ["2025-04-04", 100.8, 94.8, 95.5], ["2025-04-11", 97.9, 97.0, 94.9], ["2025-04-18", 101.1, 97.4, 98.5], ["2025-04-25", 104.7, 96.6, 101.2], ["2025-05-02", 106.4, 97.2, 103.4], ["2025-05-09", 108.3, 97.2, 105.3], ["2025-05-16", 110.1, 95.9, 105.5], ["2025-05-23", 110.8, 95.2, 105.4], ["2025-05-30", 111.2, 97.0, 107.8], ["2025-06-06", 111.0, 96.2, 106.7], ["2025-06-13", 112.0, 94.7, 106.1], ["2025-06-20", 112.3, 95.1, 106.8], ["2025-06-27", 114.5, 95.7, 109.6], ["2025-07-04", 115.5, 94.5, 109.1], ["2025-07-11", 113.8, 93.4, 106.4], ["2025-07-18", 114.0, 93.7, 106.8], ["2025-07-25", 116.7, 95.2, 111.1], ["2025-08-01", 116.5, 95.4, 111.1], ["2025-08-08", 114.7, 99.3, 113.9], ["2025-08-15", 116.2, 100.8, 117.1], ["2025-08-22", 116.3, 100.4, 116.8], ["2025-08-29", 116.6, 99.4, 115.9], ["2025-09-05", 117.0, 100.1, 117.2], ["2025-09-12", 118.9, 100.1, 119.1], ["2025-09-19", 119.5, 99.1, 118.5], ["2025-09-26", 120.0, 99.9, 119.9], ["2025-10-03", 120.0, 99.2, 119.0], ["2025-10-10", 125.0, 97.2, 121.5], ["2025-10-17", 123.7, 97.5, 120.6], ["2025-10-24", 126.1, 98.5, 124.2], ["2025-10-31", 129.3, 98.0, 126.7], ["2025-11-07", 128.1, 97.8, 125.3], ["2025-11-14", 128.6, 99.3, 127.7], ["2025-11-21", 128.9, 97.3, 125.4], ["2025-11-28", 131.7, 97.6, 128.5], ["2025-12-05", 130.9, 97.6, 127.7], ["2025-12-12", 134.2, 97.1, 130.3], ["2025-12-19", 132.7, 97.1, 128.9], ["2025-12-26", 135.1, 96.3, 130.1], ["2026-01-02", 135.1, 96.1, 129.8], ["2026-01-09", 137.2, 97.5, 133.8], ["2026-01-16", 140.6, 99.3, 139.6], ["2026-01-23", 139.2, 99.3, 138.3], ["2026-01-30", 136.4, 99.6, 135.8], ["2026-02-06", 139.7, 100.9, 140.9], ["2026-02-13", 144.3, 100.8, 145.5], ["2026-02-20", 145.0, 100.1, 145.1], ["2026-02-27", 147.3, 101.7, 149.8], ["2026-03-06", 141.8, 99.9, 141.6], ["2026-03-13", 134.9, 102.4, 138.2], ["2026-03-20", 134.3, 102.4, 137.5], ["2026-03-27", 136.2, 101.9, 138.8], ["2026-04-03", 136.7, 102.6, 140.2], ["2026-04-10", 143.9, 99.9, 143.8], ["2026-04-17", 147.1, 98.4, 144.8], ["2026-04-24", 148.2, 96.3, 142.8], ["2026-05-01", 147.7, 96.9, 143.1], ["2026-05-08", 150.6, 97.7, 147.2], ["2026-05-15", 153.2, 97.0, 148.7], ["2026-05-22", 157.7, 94.9, 149.6], ["2026-05-29", 160.0, 94.7, 151.6], ["2026-06-05", 159.8, 95.0, 151.8], ["2026-06-12", 158.2, 94.5, 149.5], ["2026-06-19", 163.6, 95.2, 155.9], ["2026-06-26", 165.2, 92.3, 152.5], ["2026-07-03", 169.9, 92.2, 156.6], ["2026-07-10", 167.6, 91.4, 153.1], ["2026-07-17", 165.5, 89.4, 148.0], ["2026-07-24", 166.9, 90.7, 151.4], ["2026-07-31", 166.8, 90.7, 151.3], ["2026-08-07", 166.7, 92.5, 154.2], ["2026-08-14", 170.2, 93.3, 158.8], ["2026-08-21", 168.0, 91.6, 153.8], ["2026-08-28", 168.9, 92.7, 156.7], ["2026-09-04", 165.9, 93.4, 155.1], ["2026-09-11", 160.2, 95.0, 152.2], ["2026-09-18", 162.0, 95.4, 154.6]];
+const svg=document.getElementById("ch"),tip=document.getElementById("tip"),W=Math.max(300,svg.clientWidth||700),H=W<520?240:300,L=38,R=W<520?78:90,T=12,B=26;svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("height",H);
+const ys=D.flatMap(r=>r.slice(1)),y0=Math.floor(Math.min(...ys)/10)*10,y1=Math.ceil(Math.max(...ys)/10)*10;
+const X=i=>L+i*(W-L-R)/(D.length-1),Y=v=>T+(y1-v)*(H-T-B)/(y1-y0);
+const NS="http://www.w3.org/2000/svg",el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+for(let v=y0;v<=y1;v+=(y1-y0>80?20:10)){svg.append(el("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"#232c40","stroke-width":1}));const t=el("text",{x:L-6,y:Y(v)+4,"text-anchor":"end"});t.textContent=v;svg.append(t)}
+[0,Math.floor(D.length/2),D.length-1].forEach(i=>{const t=el("text",{x:X(i),y:H-6,"text-anchor":i?(i==D.length-1?"end":"middle"):"start"});t.textContent=D[i][0].slice(0,7);svg.append(t)});
+const S=[[1,"var(--s1)","夜だけ"],[3,"var(--s3)","ずっと"],[2,"var(--s2)","日中だけ"]];
+S.forEach(([k,c,n])=>{svg.append(el("path",{d:D.map((r,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(r[k]).toFixed(1)).join(""),fill:"none",stroke:c,"stroke-width":2,"stroke-linejoin":"round"}));
+const last=D[D.length-1][k],t=el("text",{x:W-R+8,y:Y(last)+4});t.textContent=n+" "+Math.round(last);t.style.fill=c;t.style.fontWeight=700;svg.append(t)});
+const vl=el("line",{y1:T,y2:H-B,stroke:"#93a0b8","stroke-width":1,opacity:0});svg.append(vl);
+const dots=S.map(([k,c])=>{const d=el("circle",{r:4.5,fill:c,stroke:"#131a29","stroke-width":2,opacity:0});svg.append(d);return d});
+const ov=el("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"});svg.append(ov);
+function mv(e){const b=svg.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-b.left,sx=px*W/b.width;
+const i=Math.max(0,Math.min(D.length-1,Math.round((sx-L)/((W-L-R)/(D.length-1))))),r=D[i];vl.setAttribute("x1",X(i));vl.setAttribute("x2",X(i));vl.setAttribute("opacity",.5);
+S.forEach(([k],j)=>{dots[j].setAttribute("cx",X(i));dots[j].setAttribute("cy",Y(r[k]));dots[j].setAttribute("opacity",1)});
+tip.innerHTML=r[0]+"<br>"+S.map(([k,c,n])=>`<span style="color:${c}">●</span> ${n} <b>${r[k]}</b>`).join("<br>");tip.style.opacity=1;
+const tx=X(i)*b.width/W;tip.style.left=(tx>b.width/2?tx-tip.offsetWidth-10:tx+12)+"px";tip.style.top="64px"}
+function out(){tip.style.opacity=0;vl.setAttribute("opacity",0);dots.forEach(d=>d.setAttribute("opacity",0))}
+ov.addEventListener("mousemove",mv);ov.addEventListener("touchmove",mv,{passive:true});ov.addEventListener("touchstart",mv,{passive:true});ov.addEventListener("mouseleave",out);ov.addEventListener("touchend",out);
+document.getElementById("flt").addEventListener("click",e=>{const f=e.target.dataset.f;if(!f)return;
+document.querySelectorAll("#flt button").forEach(b=>b.classList.toggle("on",b===e.target));
+document.querySelectorAll("#fails li").forEach(li=>li.style.display=(f==="all"||li.dataset.cat===f)?"":"none")});
+</script></body></html>
