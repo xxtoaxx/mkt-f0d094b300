@@ -1,0 +1,94 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>乖離リバウンド 過去の成績</title>
+<style>
+:root{--bg:#fff4ee;--card:#fff;--ink:#4a2f2a;--mute:#8a6a62;--line:#f1d6cc;--pink:#e2456f;--pinkpale:#ffe1ea;--mint:#12866b;--mintpale:#dcf5ee;--butter:#ffd166;--up:#c2334f;--down:#2a6fb0;--grid:#f4e3dc;--s1:#e2456f;--s2:#257de0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#241817;--card:#2f201e;--ink:#ffeae3;--mute:#cfa99f;--line:#4a3330;--pink:#ff7aa0;--pinkpale:#4a2630;--mint:#4fd6b2;--mintpale:#1d3a33;--up:#ff7a95;--down:#7ab8e0;--grid:#3a2a27;--s1:#e24d8b;--s2:#338ced;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header h1{font-size:1.45rem;margin:0;line-height:1.25} header .sub{font-size:.8rem;color:var(--mute)} header a{color:var(--mute);font-size:.85rem;text-decoration:none}
+.note{background:var(--butter);color:#4a2f2a;border-radius:14px;padding:8px 12px;font-size:.85rem;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 4px;text-align:center}
+.tile b{display:block;font-size:1.4rem;line-height:1.15} .tile span{font-size:.7rem;color:var(--mute)} .tile small{display:block;font-size:.66rem;color:var(--mute)}
+.tile.hot{border-color:var(--pink)} .tile.hot b{color:var(--pink)}
+h2{font-size:1.1rem;margin:10px 0 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;position:relative}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)} .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg text{fill:var(--mute);font-size:11px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 10px;font-size:.78rem;white-space:nowrap;opacity:0;transition:opacity .12s;box-shadow:0 4px 14px #0002}
+.kv{display:flex;justify-content:space-between;border-top:1.5px dashed var(--line);padding:4px 0;font-size:.9rem} .kv span{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums} td,th{padding:5px 4px;border-bottom:1.5px dashed var(--line);text-align:right} th{color:var(--mute);font-weight:600;font-size:.75rem} td:first-child,th:first-child,td:nth-child(2){text-align:left} td{white-space:nowrap} td:nth-child(2){white-space:normal} td small{color:var(--mute);margin-left:6px;font-size:.72rem}
+.up{color:var(--up);font-weight:700} .down{color:var(--down);font-weight:700}
+.verdict{background:var(--mintpale);border-radius:18px;padding:14px} .verdict b{color:var(--mint)}
+ul.c{margin:0;padding-left:1.2em;font-size:.88rem} ul.c li{margin:3px 0}
+details summary{cursor:pointer;color:var(--mute);font-size:.85rem}
+footer{font-size:.72rem;color:var(--mute);text-align:center}
+@media (max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><div class="wrap">
+<header><a href="kairi.html">← 監視ボード</a><h1>🐰 乖離リバウンド 過去の成績</h1>
+<div class="sub">今のルールのまま 2024-09-24〜2026-09-18 に動かしていたら（資金1,000万円、手数料0）</div></header>
+<div class="note">結論：2年間で <b>+49.0%</b>（TOPIX は +54.6%）。勝率は高いが、資金の約4分の3が待機中で TOPIX には届かず。</div>
+<section class="tiles">
+<div class="tile hot"><b>+49.0%</b><span>2年の成績</span><small>TOPIX +54.6%</small></div>
+<div class="tile"><b>73%</b><span>勝率</span><small>226回の取引</small></div>
+<div class="tile"><b>+5.3%</b><span>1回の平均</span><small>平均 15日保有</small></div>
+<div class="tile"><b>-21%</b><span>最大の下落</span><small>TOPIX -18%</small></div>
+</section>
+<h2>資産の推移</h2>
+<div class="card">
+<div class="legend"><span><i style="background:var(--s1)"></i>乖離リバウンド</span><span><i style="background:var(--s2)"></i>TOPIX をずっと持つ</span></div>
+<svg id="ch" width="100%" role="img" aria-label="資産推移"></svg><div class="tip" id="tip"></div>
+<table><tr><th>年</th><th>リバウンド</th><th>TOPIX</th></tr><tr><td>2024（9月〜）</td><td class="up">+2.4%</td><td>+5.9%</td></tr><tr><td>2025</td><td class="up">+29.3%</td><td>+22.6%</td></tr><tr><td>2026（〜9月）</td><td class="up">+12.6%</td><td>+19.1%</td></tr></table>
+</div>
+<h2>買った月ごとの成績</h2>
+<div class="card"><svg id="mb" width="100%" role="img" aria-label="買った月ごとの平均リターン"></svg><div class="tip" id="tip2"></div>
+<div class="sub" style="font-size:.75rem;color:var(--mute)">棒＝その月に買った取引の平均リターン、数字＝取引回数。2025年4月（関税ショック）の28回が平均 +19.6% で、成績の大部分を稼いだ。</div></div>
+<h2>最後に売った理由（半分売りの後を含む）</h2>
+<div class="card"><div class="kv"><span>25日線超え</span><b>92回</b></div><div class="kv"><span>20日目</span><b>55回</b></div><div class="kv"><span>半分後 建値割れ</span><b>49回</b></div><div class="kv"><span>半分から5日</span><b>30回</b></div><div class="kv"><span>いちばん勝った取引</span><b class="up">+38.0%</b></div><div class="kv"><span>いちばん負けた取引</span><b class="down">-21.5%</b></div><div class="kv"><span>平均の使用資金</span><b>25.4%</b></div></div>
+<h2>最近の取引 25件</h2>
+<div class="card"><table><tr><th>買った日</th><th>銘柄</th><th>保有</th><th>損益</th><th>売り理由</th></tr><tr><td>26/08/20</td><td>アルバック<small>6728</small></td><td>20日</td><td class="down">-2.9%</td><td><small>20日目</small></td></tr><tr><td>26/08/20</td><td>日本電子<small>6951</small></td><td>17日</td><td class="up">+0.4%</td><td><small>建値割れ</small></td></tr><tr><td>26/08/18</td><td>トレンドマイクロ<small>4704</small></td><td>14日</td><td class="up">+11.3%</td><td><small>25日線超え</small></td></tr><tr><td>26/08/20</td><td>デクセリアルズ<small>4980</small></td><td>10日</td><td class="up">+3.1%</td><td><small>建値割れ</small></td></tr><tr><td>26/08/05</td><td>ＴＯＴＯ<small>5332</small></td><td>17日</td><td class="down">-0.0%</td><td><small>建値割れ</small></td></tr><tr><td>26/08/12</td><td>サイバーエージェ<small>4751</small></td><td>12日</td><td class="up">+5.9%</td><td><small>半分後5日</small></td></tr><tr><td>26/08/10</td><td>エムスリー<small>2413</small></td><td>10日</td><td class="up">+9.4%</td><td><small>半分後5日</small></td></tr><tr><td>26/08/03</td><td>ＳＣＲＥＥＮホー<small>7735</small></td><td>15日</td><td class="up">+11.8%</td><td><small>半分後5日</small></td></tr><tr><td>26/08/06</td><td>ＪＶＣケンウッド<small>6632</small></td><td>11日</td><td class="up">+9.5%</td><td><small>半分後5日</small></td></tr><tr><td>26/08/03</td><td>東京エレクトロン<small>8035</small></td><td>13日</td><td class="up">+6.2%</td><td><small>半分後5日</small></td></tr><tr><td>26/08/05</td><td>日本電気硝子<small>5214</small></td><td>10日</td><td class="up">+4.2%</td><td><small>建値割れ</small></td></tr><tr><td>26/08/03</td><td>ソシオネクスト<small>6526</small></td><td>12日</td><td class="up">+5.1%</td><td><small>建値割れ</small></td></tr><tr><td>26/07/21</td><td>ルネサスエレクト<small>6723</small></td><td>20日</td><td class="down">-2.3%</td><td><small>20日目</small></td></tr><tr><td>26/07/21</td><td>デクセリアルズ<small>4980</small></td><td>20日</td><td class="down">-16.5%</td><td><small>20日目</small></td></tr><tr><td>26/08/07</td><td>キオクシアホール<small>285A</small></td><td>6日</td><td class="up">+17.8%</td><td><small>25日線超え</small></td></tr><tr><td>26/08/10</td><td>太陽誘電<small>6976</small></td><td>5日</td><td class="up">+15.7%</td><td><small>25日線超え</small></td></tr><tr><td>26/07/27</td><td>ＳＵＭＣＯ<small>3436</small></td><td>14日</td><td class="up">+19.8%</td><td><small>25日線超え</small></td></tr><tr><td>26/07/21</td><td>日本碍子<small>5333</small></td><td>18日</td><td class="down">-0.7%</td><td><small>建値割れ</small></td></tr><tr><td>26/07/27</td><td>ＫＯＫＵＳＡＩＥ<small>6525</small></td><td>13日</td><td class="up">+18.4%</td><td><small>25日線超え</small></td></tr><tr><td>26/07/17</td><td>村田製作所<small>6981</small></td><td>18日</td><td class="up">+11.0%</td><td><small>25日線超え</small></td></tr><tr><td>26/07/21</td><td>ローム<small>6963</small></td><td>16日</td><td class="up">+6.6%</td><td><small>25日線超え</small></td></tr><tr><td>26/07/21</td><td>ディスコ<small>6146</small></td><td>16日</td><td class="down">-1.0%</td><td><small>建値割れ</small></td></tr><tr><td>26/07/15</td><td>安川電機<small>6506</small></td><td>19日</td><td class="down">-1.5%</td><td><small>建値割れ</small></td></tr><tr><td>26/07/21</td><td>ミネベアミツミ<small>6479</small></td><td>13日</td><td class="down">-1.0%</td><td><small>建値割れ</small></td></tr><tr><td>26/07/21</td><td>ＴＤＫ<small>6762</small></td><td>13日</td><td class="up">+2.2%</td><td><small>建値割れ</small></td></tr></table></div>
+<h2>この結果の読み方</h2>
+<div class="verdict"><b>強み</b>：急落の後に買う手法なので、暴落のあとほど稼ぐ（2025年4月、2026年3月）。勝率 73%。<br>
+<b>弱み</b>：急落がない月は資金が遊ぶ。平均で資金の 25% しか使っていない。</div>
+<ul class="c">
+<li>期間は2年だけ（無料データの範囲）。上昇相場の中の結果で、長い下落相場は含まない。</li>
+<li>TOPIX500 は時点の構成銘柄（2024年9月・2025年10月時点）で判定。上場廃止銘柄も含む。</li>
+<li>寄成で約定できる前提。手数料0、税金は未控除。TOB などの除外ルールは未反映。</li>
+<li>米国株での似た手法（25日線乖離の逆張り）は 2008年まで強く、2009年以降は効果が3分の1以下だった（<a href="lab.html">検証ラボ</a>）。</li>
+</ul>
+<footer>データ：J-Quants（JPX公式）。更新 2026-12-20。過去の検証で、将来の成績を約束しません。投資助言ではありません。</footer>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg",el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const D=[["2024-09-27", 1000, 1038], ["2024-10-04", 1000, 1024], ["2024-10-11", 1000, 1029], ["2024-10-18", 1000, 1022], ["2024-10-25", 1000, 996], ["2024-11-01", 999, 1006], ["2024-11-08", 1001, 1040], ["2024-11-15", 991, 1031], ["2024-11-22", 1013, 1025], ["2024-11-29", 1017, 1017], ["2024-12-06", 1019, 1037], ["2024-12-13", 1021, 1045], ["2024-12-20", 1021, 1027], ["2024-12-27", 1024, 1067], ["2025-01-03", 1024, 1059], ["2025-01-10", 1024, 1033], ["2025-01-17", 1025, 1019], ["2025-01-24", 1032, 1047], ["2025-01-31", 1032, 1061], ["2025-02-07", 1036, 1042], ["2025-02-14", 1045, 1050], ["2025-02-21", 1038, 1042], ["2025-02-28", 1043, 1021], ["2025-03-07", 1041, 1032], ["2025-03-14", 1045, 1036], ["2025-03-21", 1044, 1068], ["2025-03-28", 1041, 1062], ["2025-04-04", 1017, 955], ["2025-04-11", 1149, 949], ["2025-04-18", 1157, 985], ["2025-04-25", 1235, 1012], ["2025-05-02", 1246, 1034], ["2025-05-09", 1246, 1053], ["2025-05-16", 1247, 1055], ["2025-05-23", 1244, 1054], ["2025-05-30", 1245, 1078], ["2025-06-06", 1241, 1067], ["2025-06-13", 1242, 1061], ["2025-06-20", 1240, 1068], ["2025-06-27", 1241, 1096], ["2025-07-04", 1244, 1091], ["2025-07-11", 1244, 1064], ["2025-07-18", 1244, 1068], ["2025-07-25", 1244, 1111], ["2025-08-01", 1244, 1111], ["2025-08-08", 1244, 1139], ["2025-08-15", 1249, 1171], ["2025-08-22", 1244, 1168], ["2025-08-29", 1244, 1159], ["2025-09-05", 1246, 1172], ["2025-09-12", 1247, 1191], ["2025-09-19", 1248, 1185], ["2025-09-26", 1247, 1199], ["2025-10-03", 1246, 1190], ["2025-10-10", 1250, 1215], ["2025-10-17", 1249, 1206], ["2025-10-24", 1250, 1242], ["2025-10-31", 1244, 1267], ["2025-11-07", 1250, 1253], ["2025-11-14", 1269, 1277], ["2025-11-21", 1239, 1254], ["2025-11-28", 1272, 1285], ["2025-12-05", 1315, 1277], ["2025-12-12", 1321, 1303], ["2025-12-19", 1319, 1289], ["2025-12-26", 1324, 1301], ["2026-01-02", 1324, 1298], ["2026-01-09", 1329, 1338], ["2026-01-16", 1331, 1396], ["2026-01-23", 1331, 1383], ["2026-01-30", 1332, 1358], ["2026-02-06", 1309, 1409], ["2026-02-13", 1268, 1455], ["2026-02-20", 1263, 1451], ["2026-02-27", 1353, 1498], ["2026-03-06", 1334, 1416], ["2026-03-13", 1314, 1382], ["2026-03-20", 1319, 1375], ["2026-03-27", 1346, 1388], ["2026-04-03", 1340, 1402], ["2026-04-10", 1376, 1438], ["2026-04-17", 1376, 1448], ["2026-04-24", 1376, 1428], ["2026-05-01", 1377, 1431], ["2026-05-08", 1375, 1472], ["2026-05-15", 1380, 1487], ["2026-05-22", 1384, 1496], ["2026-05-29", 1377, 1516], ["2026-06-05", 1366, 1518], ["2026-06-12", 1375, 1495], ["2026-06-19", 1436, 1559], ["2026-06-26", 1438, 1525], ["2026-07-03", 1442, 1566], ["2026-07-10", 1447, 1531], ["2026-07-17", 1370, 1480], ["2026-07-24", 1416, 1514], ["2026-07-31", 1325, 1513], ["2026-08-07", 1390, 1542], ["2026-08-14", 1482, 1588], ["2026-08-21", 1481, 1538], ["2026-08-28", 1487, 1567], ["2026-09-04", 1483, 1551], ["2026-09-11", 1480, 1522], ["2026-09-18", 1490, 1546]],M=[["2024-10", 1, -5.5], ["2024-11", 18, 2.8], ["2024-12", 2, 4.2], ["2025-01", 4, 5.6], ["2025-02", 8, 2.2], ["2025-03", 5, -8.3], ["2025-04", 28, 19.6], ["2025-05", 3, -4.6], ["2025-06", 1, 4.1], ["2025-07", 2, 6.2], ["2025-08", 2, -3.7], ["2025-09", 1, 9.2], ["2025-10", 5, 0.7], ["2025-11", 15, 8.2], ["2025-12", 5, 7.5], ["2026-01", 3, 7.7], ["2026-02", 22, -0.1], ["2026-03", 33, 4.3], ["2026-04", 7, 5.1], ["2026-05", 18, -0.1], ["2026-06", 7, 18.2], ["2026-07", 22, 0.5], ["2026-08", 14, 7.0]];
+(function(){const svg=document.getElementById("ch"),tip=document.getElementById("tip"),W=Math.max(300,svg.clientWidth||640),H=W<520?230:280,L=42,R=W<520?46:60,T=10,B=24;
+svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("height",H);
+const ys=D.flatMap(r=>[r[1],r[2]]),y0=Math.floor(Math.min(...ys)/100)*100,y1=Math.ceil(Math.max(...ys)/100)*100;
+const X=i=>L+i*(W-L-R)/(D.length-1),Y=v=>T+(y1-v)*(H-T-B)/(y1-y0);
+for(let v=y0;v<=y1;v+=(y1-y0>800?200:100)){svg.append(el("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"var(--grid)"}));const t=el("text",{x:L-6,y:Y(v)+4,"text-anchor":"end"});t.textContent=v;svg.append(t)}
+[0,Math.floor(D.length/2),D.length-1].forEach(i=>{const t=el("text",{x:X(i),y:H-5,"text-anchor":i?(i==D.length-1?"end":"middle"):"start"});t.textContent=D[i][0].slice(0,7);svg.append(t)});
+const S=[[2,"var(--s2)","TOPIX"],[1,"var(--s1)","リバウンド"]];
+S.forEach(([k,c,n])=>{svg.append(el("path",{d:D.map((r,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(r[k]).toFixed(1)).join(""),fill:"none",stroke:c,"stroke-width":2,"stroke-linejoin":"round"}));
+const t=el("text",{x:W-R+6,y:Y(D[D.length-1][k])+(k==1?14:-4)});t.textContent=D[D.length-1][k].toLocaleString();t.style.fill=c;t.style.fontWeight=700;svg.append(t)});
+const vl=el("line",{y1:T,y2:H-B,stroke:"var(--mute)",opacity:0});svg.append(vl);
+const dots=S.map(([k,c])=>{const d=el("circle",{r:4.5,fill:c,stroke:"var(--card)","stroke-width":2,opacity:0});svg.append(d);return d});
+const ov=el("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"});svg.append(ov);
+function mv(e){const b=svg.getBoundingClientRect(),sx=((e.touches?e.touches[0].clientX:e.clientX)-b.left)*W/b.width,i=Math.max(0,Math.min(D.length-1,Math.round((sx-L)/((W-L-R)/(D.length-1))))),r=D[i];
+vl.setAttribute("x1",X(i));vl.setAttribute("x2",X(i));vl.setAttribute("opacity",.5);S.forEach(([k],j)=>{dots[j].setAttribute("cx",X(i));dots[j].setAttribute("cy",Y(r[k]));dots[j].setAttribute("opacity",1)});
+tip.innerHTML=r[0]+"<br>"+S.slice().reverse().map(([k,c,n])=>`<span style="color:${c}">●</span> ${n} <b>${r[k].toLocaleString()}万円</b>`).join("<br>");tip.style.opacity=1;
+const tx=X(i)*b.width/W;tip.style.left=(tx>b.width/2?tx-tip.offsetWidth:tx+28)+"px";tip.style.top="56px"}
+function out(){tip.style.opacity=0;vl.setAttribute("opacity",0);dots.forEach(d=>d.setAttribute("opacity",0))}
+["mousemove","touchmove","touchstart"].forEach(ev=>ov.addEventListener(ev,mv,{passive:true}));["mouseleave","touchend"].forEach(ev=>ov.addEventListener(ev,out));})();
+(function(){const svg=document.getElementById("mb"),tip=document.getElementById("tip2"),W=Math.max(300,svg.clientWidth||640),H=200,L=34,R=8,T=14,B=22;
+svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("height",H);
+const vs=M.map(r=>r[2]),y1=Math.max(20,Math.ceil(Math.max(...vs)/5)*5),y0=Math.min(-10,Math.floor(Math.min(...vs)/5)*5),Y=v=>T+(y1-v)*(H-T-B)/(y1-y0),bw=(W-L-R)/M.length;
+[y0,0,y1].forEach(v=>{svg.append(el("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:v?"var(--grid)":"var(--mute)"}));const t=el("text",{x:L-5,y:Y(v)+4,"text-anchor":"end"});t.textContent=(v>0?"+":"")+v+"%";svg.append(t)});
+M.forEach((r,i)=>{const x=L+i*bw+bw*0.18,w=bw*0.64,v=r[2],y=Math.min(Y(v),Y(0)),h=Math.max(1,Math.abs(Y(v)-Y(0)));
+const b=el("rect",{x,y,width:w,height:h,rx:Math.min(4,w/2),fill:v>=0?"var(--pink)":"var(--down)"});svg.append(b);
+if(r[1]>=10){const t=el("text",{x:x+w/2,y:v>=0?y-3:y+h+10,"text-anchor":"middle"});t.textContent=r[1];svg.append(t)}
+const hit=el("rect",{x:L+i*bw,y:T,width:bw,height:H-T-B,fill:"transparent"});svg.append(hit);
+const show=e=>{const bb=svg.getBoundingClientRect();tip.innerHTML=`${r[0]}<br>${r[1]}回 平均 <b>${v>0?"+":""}${v}%</b>`;tip.style.opacity=1;const tx=(L+i*bw)*bb.width/W;tip.style.left=(tx>bb.width/2?tx-tip.offsetWidth:tx+bw)+"px";tip.style.top="10px"};
+hit.addEventListener("mouseenter",show);hit.addEventListener("touchstart",show,{passive:true});hit.addEventListener("mouseleave",()=>tip.style.opacity=0)});
+[0,M.length-1].forEach(i=>{const t=el("text",{x:L+i*bw+bw/2,y:H-5,"text-anchor":i?"end":"start"});t.textContent=M[i][0];svg.append(t)});})();
+</script></body></html>
